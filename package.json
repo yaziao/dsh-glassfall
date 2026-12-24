@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "窗玻璃 · Glassfall for DeepSeek Harness",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yaziao/dsh-glassfall.git"
+  },
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "glassfall"],
   "type": "module",
   "main": "./src/index.js",
   "exports": {
@@ -41,6 +46,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
     "test": "node --test test/*.js"
   },
   "devDependencies": {

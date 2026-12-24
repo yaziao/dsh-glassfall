@@ -20,18 +20,34 @@ DeepSeek Harness 的窗景插件。在 Web 和桌面窗口里显示飘雪、樱�
 
 ## 安装
 
-从源码安装到 Web：
+直接从 GitHub 安装到 Web：
 
 ```sh
-git clone https://github.com/<owner>/dsh-glassfall.git
+dsh plugin --profile web add github:yaziao/dsh-glassfall
+dsh web
+```
+
+如果 pnpm 提示需要允许构建脚本，把命令输出里的包名写进该 profile 的 `pnpm-workspace.yaml`：
+
+```yaml
+allowBuilds:
+  dsh-glassfall: true
+```
+
+然后重新执行上面的安装命令。
+
+桌面端把 `--profile web` 换成实际 profile，常见名称是 `desktop`。Web 和桌面是分开的 profile，需要分别安装。
+
+从本地源码安装：
+
+```sh
+git clone https://github.com/yaziao/dsh-glassfall.git
 cd dsh-glassfall
 pnpm install
 pnpm build
 dsh plugin --profile web add .
 dsh web
 ```
-
-桌面端把 `--profile web` 换成实际 profile，常见名称是 `desktop`。Web 和桌面是分开的 profile，需要分别安装。
 
 改过源码后重新执行 `pnpm build`。如果页面没有自动加载新版本，重启 DSH。
 
